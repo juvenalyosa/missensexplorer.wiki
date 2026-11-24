@@ -22,7 +22,20 @@ semicolons. Lines that start with `#` are ignored.
 | lines copied from a VCF (tab-separated) | genomic variants, as in a VCF file |
 
 A protein change such as `BRAF V600E` is sent to Ensembl, which resolves it on the gene's
-transcripts; the result is reported on the MANE Select transcript when there is one.
+transcripts; the result is reported on the MANE Select transcript when there is one. Three things
+follow from that, and each is explained in the row's notes:
+
+- **Several nucleotide changes, several rows.** When more than one nucleotide change produces the
+  protein change (`KRAS Q61H`: CAA to CAC or CAT), each is reported as its own row.
+- **Another numbering.** A change written in an older or another isoform's numbering is reported at
+  its position on the MANE transcript (`MUTYH G396D` becomes G368D). If the amino acids differ too,
+  the note asks you to check the input.
+- **Insertions and deletions.** A protein notation does not say which DNA change you mean
+  (`CFTR p.Phe508del` can come from deleting CTT or TTT). Give the cDNA or genomic change for indels.
+  Those are aligned to the left before annotation, as in a VCF, so they get the same scores and
+  database matches as the VCF record.
+
+See [worked examples](Examples-Typed-Variants) for each case.
 
 > **Examples.** Each format is shown with its real result in
 > [Worked examples: typed variants](Examples-Typed-Variants) and [files](Examples-Files).

@@ -103,7 +103,10 @@ missensexplorer -f family.vcf --sample PROBAND --pass-only
 
 ![The proband's PASS calls, with zygosity](images/ex-family-proband-table.png)
 
-- The low-quality KRAS call is gone: 5 records, 4 results.
+- The low-quality KRAS call is gone: 5 records, 4 results. The note next to the filters says why:
+
+  ![1 record dropped by the FILTER = PASS option](images/ex-family-proband-skipped.png)
+
 - Each row now has the proband's own **zygosity** and genotype, and the Excel export a *Sample*
   column.
 - Choosing **MOTHER** instead gives 3 results: the two variants she does not carry (`0/0`) are

@@ -43,10 +43,18 @@ was trained on germline variants, and the ACMG criteria are germline criteria.
 The gene name is misspelled or is an old alias. Use the current HGNC symbol (for example `BRAF`,
 not `BRAFF`), or give the change as cDNA HGVS on a transcript (`NM_004333.6:c.1799T>A`).
 
-**A protein change is not found, or maps to the wrong residue.**
-Protein positions refer to the MANE Select / canonical isoform. Literature numbering sometimes uses
-another isoform (BTD p.Asp444His is p.Asp424His on the MANE transcript). Use cDNA HGVS on the
-transcript you mean, or genomic coordinates.
+**A protein change is reported at another position, or gives two rows.**
+Protein positions refer to the MANE Select isoform. Literature numbering sometimes uses another
+isoform: `MUTYH G396D` is reported as G368D, and the row's note says so. If the note ends in *check
+the input*, the amino acids differ as well, and the change you typed probably has a typo. Two or more
+rows for one protein change mean that several nucleotide changes produce it (`KRAS Q61H`); give the
+cDNA change if you know which one was found.
+
+**A protein change is not found.**
+*The amino acid at this position is not the one given* means the reference amino acid does not match
+(`TP53 W175H`: residue 175 is an arginine). *Position outside the protein* means the residue number is
+larger than the protein. A frameshift written as a protein change (`BRCA1:p.Glu23fs`) cannot be traced
+to one DNA change: give the c. change (`BRCA1:c.68_69del`).
 
 **My VCF gives far fewer results than variants.**
 The note next to the filters (or the run summary) tells you why: variants without a coding or

@@ -122,23 +122,29 @@ Q61H
 A146T
 ```
 
-![KRAS hotspots: four results and one input not analysed](images/ex-kras-table.png)
+![KRAS hotspots: Q61H gives two rows, one per nucleotide change](images/ex-kras-table.png)
 
 **How to read it.**
 - G12D, G12V, G13D and A146T are all *Likely damaging*, with PP3_Strong and PM5. These are
   activating hotspots, so "damaging" here means "changes the protein's function", not
   necessarily "loss of function".
-- **Q61H was not analysed.** The header shows *1 not analysed*; click it to see why:
+- **Five inputs, six rows: Q61H appears twice.** Two different nucleotide changes produce it: codon
+  CAA becomes CAC (c.183A>C) or CAT (c.183A>T). A protein change does not say which one you mean, so
+  MissensExplorer reports both, and each row's note says so:
 
-  ![Q61H could not be resolved as a protein change](images/ex-kras-errors.png)
+  ```text
+  2 nucleotide changes give this protein change; each is reported
+  ```
 
-  Two different nucleotide changes produce Q61H (codon CAA → CAC or CAT). Ensembl does not pick
-  one for you, so a protein change that several nucleotide changes can produce is rejected. Give
-  the nucleotide change instead, as in the next example.
+  Both are *Likely damaging*, but their ClinVar records differ: c.183A>T is Pathogenic (2★), c.183A>C
+  only has conflicting entries (1★). If you know which one was found (from the VCF or the report),
+  give it directly, as in the next example.
 
 ---
 
 ## 5. The same protein change from two nucleotide changes: `KRAS:c.183A>T` and `KRAS:c.183A>C`
+
+These are the two rows of `KRAS Q61H` above, each given as its own cDNA change:
 
 ```bash
 missensexplorer "KRAS:c.183A>T" "KRAS:c.183A>C"
@@ -226,10 +232,18 @@ results header shows **GRCh37**, and a warning explains how it was decided:
 REF alleles match GRCh37 (100%) better than GRCh38 (0%); using GRCh37.
 ```
 
-The prediction is the same (*Likely damaging*, 0.99, PP3_Strong). On GRCh37 some evidence is
-currently thinner than on GRCh38:
-- ClinVar comes from Ensembl's data, as a list of submissions without review stars;
-- the same-residue search (PS1/PM5) and the UniProt protein context are not available.
+![BRAF V600E at its GRCh37 position: the build warning, the prediction and the AlphaFold structure](images/ex-grch37.png)
+
+**How to read it.**
+- The prediction is the same as on GRCh38 (*Likely damaging*, 0.99, PP3_Strong +4), and so are the
+  UniProt domain, the AlphaFold structure and the pLDDT.
+- The transcript differs: GRCh37 has no MANE Select transcript, so Ensembl reports its canonical
+  one (ENST00000288602 here). Two pieces of evidence depend on MANE and are thinner on GRCh37:
+  - **PS1/PM5** says *not checked (no MANE Select transcript, on which ClinVar names its variants)*,
+    because ClinVar's variant names cannot be compared with another transcript's numbering;
+  - **ClinVar** comes from Ensembl's data, as a list of submissions without review stars (for example
+    *pathogenic, likely_pathogenic, drug_response, other (submissions)*). That is also why the
+    *Pathogenic in ClinVar* card shows 0.
 
 When you can, use GRCh38 coordinates, or give the change as cDNA or protein HGVS, which do not
 depend on the build. To force a build, use *Options → Genome build* or `--assembly GRCh37`.
@@ -239,24 +253,35 @@ depend on the build. To force a build, use *Options → Genome build* or `--asse
 ## 9. Inputs that cannot be analysed
 
 ```bash
-missensexplorer "BRAFF V600E" "TP53 R999H" "KRAS Q61H"
+missensexplorer "BRAFF V600E" "TP53 R999H" "BRCA1:p.Glu23fs" "BRAF V600E"
 ```
 
 ```text
 3 input(s) could not be analysed:
   - BRAFF V600E (text): unknown gene or transcript symbol
-  - TP53 R999H (text): Unable to parse HGVS notation 'TP53:p.Arg999His': Can't locate object method
-"strand" via package "Bio::EnsEMBL::Mapper::Gap"
-  - KRAS Q61H (text): Unable to parse HGVS notation 'KRAS:p.Gln61His':  : Sequence translated from
-reference (GGG -> G) does not match input sequence (Q): …
+  - TP53 R999H (text): position outside the protein (check the position and the isoform)
+  - BRCA1:p.Glu23fs (text): a frameshift written as a protein change cannot be traced to one DNA change:
+give the c. change
 ```
 
-The last two messages come from Ensembl and are hard to read; the table below says what they mean.
+In the desktop app, the same list opens from the **3 not analysed** button:
+
+![Inputs not analysed, with the reason](images/ex-errors.png)
 
 | Input | Why | What to do |
 |---|---|---|
 | `BRAFF V600E` | misspelled gene symbol | use the HGNC symbol (`BRAF`) |
 | `TP53 R999H` | TP53 has 393 residues; residue 999 does not exist | check the position and the isoform |
-| `KRAS Q61H` | two nucleotide changes produce it | give the cDNA change (`KRAS:c.183A>T`) |
+| `BRCA1:p.Glu23fs` | many DNA changes can shift the frame at codon 23 | give the cDNA change (`BRCA1:c.68_69del`) |
 
-The rest of the run is not affected: valid inputs in the same list are analysed normally.
+The rest of the run is not affected: `BRAF V600E` in the same list is analysed normally.
+
+**A wrong reference amino acid** is not always an error, so read the notes:
+- `TP53 W175H` (residue 175 is an arginine) is rejected: *the amino acid at this position is not the
+  one given (check the position and the isoform)*.
+- `TP53 A175H` is not: Ensembl finds another TP53 isoform with an alanine at 175 and maps the change
+  there. On the reported (MANE) transcript that DNA change is **C182S**, so the row says *protein
+  change given as p.Ala175His exists only on another isoform; on the reported transcript this DNA
+  change is C182S: check the input*.
+- When only the numbering differs, the note says so more mildly, as for MUTYH G396D in
+  [kinds of variants](Examples-Variant-Types#6-legacy-protein-numbering-mutyh-g396d).

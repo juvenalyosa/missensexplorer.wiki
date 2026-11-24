@@ -88,21 +88,31 @@ NM_000492.4(CFTR):c.1521_1523del
 chr7:117559590 ATCT>A
 ```
 
-![F508del typed three ways: different CADD, ClinVar stars and frequency](images/ex-cftr-table.png)
+![F508del typed three ways: the cDNA and VCF forms agree; the protein form is another deletion](images/ex-cftr-table.png)
 
-| Input | CADD | gnomAD AF | ClinVar | Effect |
-|---|---|---|---|---|
-| `CFTR p.Phe508del` | — | — | Pathogenic, 1★ | 0.50 |
-| `NM_000492.4(CFTR):c.1521_1523del` | — | 1.2% (grpmax 1.5%) | Pathogenic, 4★ | 0.50 |
-| `chr7:117559590 ATCT>A` | 17.6 | 1.2% (grpmax 1.5%) | Pathogenic, 4★ | 0.25 |
+| Input | DNA change reported | CADD | gnomAD AF | ClinVar | Effect |
+|---|---|---|---|---|---|
+| `CFTR p.Phe508del` | c.1522_1524del (deletes TTT) | — | — | Pathogenic, 1★ | 0.50 |
+| `NM_000492.4(CFTR):c.1521_1523del` | c.1521_1523del (deletes CTT) | 17.6 | 1.2% (grpmax 1.5%) | Pathogenic, 4★ | 0.25 |
+| `chr7:117559590 ATCT>A` | c.1521_1523del (deletes CTT) | 17.6 | 1.2% (grpmax 1.5%) | Pathogenic, 4★ | 0.25 |
 
 **How to read it.**
-- **The spelling of an indel matters.** A deletion inside a repeated sequence can be written at
-  several equivalent positions, and the three bases of F508del can. Ensembl resolves each spelling to a slightly
-  different representation. Some databases are then matched and others are not: CADD only for the
-  VCF-style form, the frequency only for the cDNA and VCF-style forms, and ClinVar's 4★ record
-  only for those two. **For insertions and deletions, give genomic coordinates (VCF style)**, the
-  form that variant callers produce.
+- **The cDNA and the VCF form give the same result.** The three deleted bases sit in a repeat
+  (`ATC ATC TTT GG`), so the same deletion can be written at several positions. MissensExplorer
+  aligns every insertion or deletion typed as HGVS to the left, the way variant callers write it,
+  before annotating it, so CADD's score, gnomAD's frequency and ClinVar's 4★ record are all found.
+- **The protein form is a different variant.** Deleting CTT (c.1521_1523del, the classic F508del) and
+  deleting TTT (c.1522_1524del) both remove phenylalanine 508 from the protein: they are two DNA
+  changes with the same protein change. A protein notation cannot say which one you mean. Ensembl
+  maps it to the deletion of the codon itself, TTT, a rare variant with its own 1★ ClinVar record and
+  no gnomAD frequency. The row's note says so:
+
+  ```text
+  protein notation: other DNA changes can give the same F508del; this is the one Ensembl maps
+  (c.1522_1524del). Give the c. or genomic change to analyse a specific one
+  ```
+
+  **For insertions and deletions, give the cDNA or genomic change**, never only the protein change.
 - **In-frame changes are not scored by the missense model.** They are judged by CADD alone:
   ≥ 25.3 gives *Protein-altering in-frame (likely damaging)*, lower gives *Protein-altering in-frame*
   (uncertain). F508del has CADD 17.6, so the tool stays uncertain. Yet it is the most common
@@ -208,8 +218,17 @@ MUTYH G396D
   reference transcript (MANE Select) the same residue is **368**, so the result says **p.Gly368Asp
   (G368D)**, c.1103G>A. Ensembl found a transcript on which residue 396 is a glycine, mapped the
   change to the genome, and the tool reports it on the MANE transcript.
+- The row says so in its notes, so the change of numbering is never silent:
+
+  ```text
+  protein change given as p.Gly396Asp (another isoform's numbering); on the reported transcript it is G368D
+  ```
+
 - **Always check the reported HGVS** against your source when numbers come from older literature.
-  If they differ, as here, the variant is the same; only the reference transcript changed.
+  If only the number differs, as here, the variant is the same; only the reference transcript changed.
+  If the amino acids differ too, the note ends in *check the input*: the change you typed exists only
+  on another isoform, and on the reported transcript the DNA change means something else (see
+  [inputs that cannot be analysed](Examples-Typed-Variants#9-inputs-that-cannot-be-analysed)).
 - The note *UniProt canonical numbering differs from this transcript* explains why the protein
   context (domains, AlphaFold) is missing: the tool does not place features when the numbering
   cannot be matched safely.
