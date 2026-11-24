@@ -159,8 +159,10 @@ This is handy for linking a variant from a lab notebook or a report.
 ## Running it on a server
 
 - The Docker image listens on port 8501 and has a health check at `/_stcore/health`.
-- Start it from the repository root (as the Docker image does) so that Streamlit reads
-  `.streamlit/config.toml`, which sets the 1 GB upload limit and a minimal toolbar.
+- `missensexplorer web` sets the 1 GB upload limit, the minimal toolbar and the colours itself,
+  wherever you start it. If you start Streamlit directly (`streamlit run streamlit_app.py`, as the
+  Docker image does), do it from the repository root, so that Streamlit reads
+  `.streamlit/config.toml`; elsewhere its own 200 MB upload limit applies.
 - Every user of the server shares its cache, which makes repeated variants fast for everyone.
 - Variant descriptions are sent from the server to the public services (see
   [Privacy, cache and reliability](Privacy-Cache-and-Reliability)). Put the server behind your

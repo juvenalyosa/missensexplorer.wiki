@@ -7,7 +7,7 @@ table in the terminal. It can also write reports. Use it for batches, servers an
 missensexplorer [options] [variants ...]
 missensexplorer gui          # open the desktop app
 missensexplorer web          # open the web app (http://localhost:8501)
-missensexplorer cache        # print where the cache is
+missensexplorer cache        # print where the cache is (also: missensexplorer cache path)
 missensexplorer cache clear  # empty the cache
 ```
 
