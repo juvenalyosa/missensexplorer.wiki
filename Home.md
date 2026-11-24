@@ -21,6 +21,7 @@ structure, ClinVar, gnomAD and ACMG computational criteria.
 | Use it in the browser | [Web app](Web-App) |
 | Script it or run it on a server | [Command line](Command-Line) · [Python API](Python-API) |
 | Understand a prediction, its score and the ACMG codes | [Understanding the results](Understanding-the-Results) |
+| See real examples, each input format and kind of variant explained | [Typed variants](Examples-Typed-Variants) · [Kinds of variants](Examples-Variant-Types) · [Files](Examples-Files) |
 | Save the results | [Exporting results](Exporting-Results) |
 | Analyse exomes or patient data without sending them anywhere | [Local VEP and offline mode](Local-VEP-and-Offline-Mode) |
 | Know what is sent where, and what is cached | [Privacy, cache and reliability](Privacy-Cache-and-Reliability) |

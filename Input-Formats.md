@@ -24,6 +24,9 @@ semicolons. Lines that start with `#` are ignored.
 A protein change such as `BRAF V600E` is sent to Ensembl, which resolves it on the gene's
 transcripts; the result is reported on the MANE Select transcript when there is one.
 
+> **Examples.** Each format is shown with its real result in
+> [Worked examples: typed variants](Examples-Typed-Variants) and [files](Examples-Files).
+
 > **Tip.** The desktop app has an **Example** button that fills the box with a mix of all these
 > formats, and a **?** button (*Help → Accepted formats*) with this list.
 

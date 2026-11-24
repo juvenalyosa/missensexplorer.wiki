@@ -8,6 +8,9 @@ Each result is one variant on one transcript. It has:
 - the evidence behind it: predictor scores, physico-chemistry, protein context, ClinVar, gnomAD
   and ACMG computational criteria.
 
+> Worked examples of every kind of result, with real variants, are in
+> [Kinds of variants](Examples-Variant-Types).
+
 > **Research use only.** A prediction is computational evidence. It is not a diagnosis, and it does
 > not replace review by a specialist.
 

@@ -15,6 +15,11 @@
 - [Understanding the results](Understanding-the-Results)
 - [Exporting results](Exporting-Results)
 
+**Worked examples**
+- [Typed variants](Examples-Typed-Variants)
+- [Kinds of variants](Examples-Variant-Types)
+- [Files](Examples-Files)
+
 **Advanced**
 - [Local VEP and offline mode](Local-VEP-and-Offline-Mode)
 - [Privacy, cache and reliability](Privacy-Cache-and-Reliability)
