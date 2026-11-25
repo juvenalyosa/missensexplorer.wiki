@@ -154,6 +154,7 @@ missensexplorer -f variants.xlsx -q -o results.csv
 | `--common-af AF` | gnomAD grpmax at which damaging/uncertain calls become benign (default `0.05` = BA1; `0` turns it off) |
 | `--acmg-source {model,revel}` | score for PP3/BP4: the model with its own ClinGen-method calibration (default), or REVEL with ClinGen's published thresholds |
 | `--no-gnomad-check` | do not ask gnomAD about variants without a frequency in Ensembl's data (faster; PM2 not assessed) |
+| `--somatic` | add [somatic oncogenicity points](Somatic-Oncogenicity) and CIViC clinical evidence for tumour variants |
 | `-o`, `--output FILE` | write results (`.csv`, `.tsv`, `.xlsx`, `.json`); repeatable |
 | `--fasta FILE` | write wild-type and mutant protein sequences |
 | `--details` | print a detail card for every variant |

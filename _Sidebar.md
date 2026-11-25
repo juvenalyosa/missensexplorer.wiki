@@ -14,6 +14,7 @@
 **Results**
 - [Understanding the results](Understanding-the-Results)
 - [Exporting results](Exporting-Results)
+- [Somatic oncogenicity](Somatic-Oncogenicity)
 
 **Worked examples**
 - [Typed variants](Examples-Typed-Variants)

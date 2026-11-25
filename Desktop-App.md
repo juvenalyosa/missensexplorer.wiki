@@ -68,6 +68,7 @@ choices for the next session.
 | **Protein context (UniProt, AlphaFold)** | on | domains, functional sites, known variants, structure and pLDDT |
 | **ClinVar classification** | on | ClinVar for the exact allele, and the same-residue search for PS1/PM5 |
 | **Include non-coding variants** | off | also list intronic, UTR and intergenic consequences |
+| **Somatic oncogenicity (tumours)** | off | adds the [oncogenicity points](Somatic-Oncogenicity) (ClinGen/CGC/VICC) and CIViC's clinical evidence for tumour variants |
 | **Frequency** | ≥ 5% in gnomAD → benign (BA1) | the frequency rule: 5% (BA1), 1% (BS1, stricter) or *Do not use frequency* |
 | **PP3/BP4** | Model score (own calibration) | the score behind ACMG PP3/BP4: the model, or *REVEL (ClinGen thresholds)* |
 | **Parallel requests** | 4 | simultaneous requests to the web services (1–8) |

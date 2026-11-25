@@ -245,6 +245,13 @@ See [the frequency rule](#the-frequency-rule-ba1) above. BA1 appears in `acmg_co
   splice-altering, ≥ 0.2 possible. A missense variant with SpliceAI ≥ 0.2 keeps its missense call,
   with a note that it may also affect splicing.
 
+## Tumour variants
+
+The prediction answers whether a change damages the protein, which is the question for inherited
+disease. Whether a tumour variant *drives* the cancer is a different question. Turn on
+**Somatic oncogenicity** for the ClinGen/CGC/VICC points and CIViC's clinical evidence: see
+[Somatic oncogenicity](Somatic-Oncogenicity).
+
 ## ClinVar is shown, never used
 
 The prediction never uses ClinVar. ClinVar's classification of the exact allele is shown next to

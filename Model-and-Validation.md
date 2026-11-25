@@ -106,6 +106,9 @@ the likelihood ratio its strength needs, so their strengths are kept at the publ
   The laboratory check does not depend on ClinVar.
 - **Well-studied genes** are over-represented among reviewed ClinVar variants.
 - **Germline missense variants only.** The model is not trained for somatic or cancer variants.
+  For tumour variants, see [Somatic oncogenicity](Somatic-Oncogenicity): the EGFR and TP53
+  validations show where the model helps (tumour suppressors) and where it does not (activating
+  oncogenes).
   Other consequences keep their own rules (loss of function, SpliceAI, CADD for in-frame changes).
 - **Not a probability.** The score ranks variants; it is not the chance that a variant causes
   disease in a given patient.
