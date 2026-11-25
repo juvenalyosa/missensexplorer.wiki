@@ -52,7 +52,7 @@ flowchart LR
 
 | | Desktop app | Web app | Command line / Python |
 |---|---|---|---|
-| Start | `missensexplorer gui` or the macOS app | `missensexplorer web` or Docker | `missensexplorer …` / `from missensexplorer import predict` |
+| Start | the installer (double click) or `missensexplorer gui` | `missensexplorer web` or Docker | `missensexplorer …` / `from missensexplorer import predict` |
 | Best for | exploring variants one by one: 3D structure, charts, sequences | sharing on a lab server | batches, pipelines, notebooks |
 | Languages | English and Spanish | English | English |
 
@@ -60,6 +60,6 @@ All three run the same pipeline (`predict.py`) and give the same results.
 
 ## Version
 
-This wiki describes **MissensExplorer 2.3**. See the
+This wiki describes **MissensExplorer 2.4**. See the
 [changelog](https://github.com/juvenalyosa/missensexplorer/blob/main/CHANGELOG.md) for what
 changed between versions.

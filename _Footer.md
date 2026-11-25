@@ -1,1 +1,1 @@
-MissensExplorer 2.3 · [Repository](https://github.com/juvenalyosa/missensexplorer) · [Changelog](https://github.com/juvenalyosa/missensexplorer/blob/main/CHANGELOG.md) · GPL-3.0 · **Research use only: computational predictions are not a clinical diagnosis.**
+MissensExplorer 2.4 · [Repository](https://github.com/juvenalyosa/missensexplorer) · [Changelog](https://github.com/juvenalyosa/missensexplorer/blob/main/CHANGELOG.md) · GPL-3.0 · **Research use only: computational predictions are not a clinical diagnosis.**

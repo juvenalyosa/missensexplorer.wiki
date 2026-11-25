@@ -6,6 +6,13 @@ It uses the desktop app. The same steps work in the [web app](Web-App), and the
 
 ## 1. Install and open the app
 
+The easiest way is the installer for your computer (macOS, Windows or Linux): download it from the
+[Releases page](https://github.com/juvenalyosa/missensexplorer/releases/latest), double-click it,
+and open MissensExplorer like any other app. [Installation](Installation) explains the one extra
+confirmation the first launch asks for.
+
+From the source code instead:
+
 ```bash
 git clone https://github.com/juvenalyosa/missensexplorer
 cd missensexplorer
