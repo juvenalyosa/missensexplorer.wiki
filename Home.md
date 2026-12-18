@@ -16,7 +16,7 @@ Give it a VCF file, a spreadsheet, or typed variants such as `BRAF V600E`, `NM_0
 |---|---|
 | Install it (macOS, Windows, Linux — no Python needed) | [Installation](Installation) |
 | Try it in five minutes | [Quick start](Quick-Start) |
-| **See 6 real clinical & Molecular Tumor Board case studies (how to interpret every output)** | **[Clinical & MTB Case Studies](Clinical-and-MTB-Case-Studies)** |
+| **See 20 real clinical & Molecular Tumor Board case studies (every feature explained)** | **[20 Clinical & MTB Case Studies](Clinical-and-MTB-Case-Studies)** |
 | **Explore the detached 3D AlphaFold motif studio (`pLDDT > 65`, UniProt motifs, popups)** | **[3D Structural Motif Studio](3D-Structural-Motif-Studio)** |
 | **Use executable ClinGen VCEP rules (`--apply-vcep`) or commercial-safe `--open-licence` mode** | **[VCEP & Open-Licence Modes](VCEP-and-Open-Licence-Modes)** |
 | Know what you can type or upload | [Input formats](Input-Formats) |
