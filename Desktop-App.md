@@ -23,7 +23,7 @@ Start it with `missensexplorer gui` (or `missensexplorer-gui`), or double-click
 | 7 | **Class filters** | show or hide each prediction class |
 | 8 | **Results table** | one row per variant and transcript |
 | 9 | **Details** | everything about the selected variant |
-| 10 | **Tabs** | 3D structure · variants along the protein · mutant protein |
+| 10 | **Result tabs + 3D button** | variants along the protein · mutant protein · **Open 3D structure** button (detached 3D studio window) |
 
 ---
 
@@ -68,9 +68,13 @@ choices for the next session.
 | **Protein context (UniProt, AlphaFold)** | on | domains, functional sites, known variants, structure and pLDDT |
 | **ClinVar classification** | on | ClinVar for the exact allele, and the same-residue search for PS1/PM5 |
 | **Include non-coding variants** | off | also list intronic, UTR and intergenic consequences |
-| **Somatic oncogenicity (tumours)** | off | adds the [oncogenicity points](Somatic-Oncogenicity) (ClinGen/CGC/VICC) and CIViC's clinical evidence for tumour variants |
-| **Frequency** | ≥ 5% in gnomAD → benign (BA1) | the frequency rule: 5% (BA1), 1% (BS1, stricter) or *Do not use frequency* |
-| **PP3/BP4** | Model score (own calibration) | the score behind ACMG PP3/BP4: the model, or *REVEL (ClinGen thresholds)* |
+| **Somatic oncogenicity (tumours)** | off | adds the [oncogenicity points](Somatic-Oncogenicity) (ClinGen/CGC/VICC: hotspots, UniProt OM1, CIViC, CHIP cautions) and CIViC's clinical evidence for tumour variants |
+| **Apply ClinGen VCEP rules** | off | executes encoded rules of the 10 largest panels plus CSpec missense exclusions and strength caps across 138 genes ([details](VCEP-and-Open-Licence-Modes)) |
+| **Open-licence mode** | off | commercial-safe mode: omits REVEL, CADD and SpliceAI; uses AlphaMissense (CC BY 4.0) + EVE/popEVE only and locks PP3/BP4 to AlphaMissense |
+| **3D structure metrics** | off | downloads AlphaFold PDBs and computes Cβ/Cα burial density (≤ 10 Å) and 3D distance (≤ 8 Å) to UniProt functional sites |
+| **MANE Plus Clinical** | off | retains clinically distinct secondary isoforms alongside MANE Select (e.g. *CDKN2A* p14ARF and p16INK4a) |
+| **Frequency** | > 5% in gnomAD → benign (BA1) | the frequency rule: > 5% (BA1, ≥ 2,000 alleles, panel exclusions respected), > 1% (BS1, stricter) or *Do not use frequency* |
+| **PP3/BP4** | Model score (own calibration) | the score behind ACMG PP3/BP4: the model, *REVEL (ClinGen thresholds)*, or *AlphaMissense (ClinGen thresholds)* |
 | **Parallel requests** | 4 | simultaneous requests to the web services (1–8) |
 
 Hover over an option to see a longer explanation. [Understanding the results](Understanding-the-Results)
